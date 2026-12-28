@@ -41,21 +41,38 @@ test("completa y codifica las direcciones web", () => {
     [" HTTPS://ejemplo.gob.ar ", "https://ejemplo.gob.ar"],
     ["https://ejemplo.gob.ar/página con espacios", "https://ejemplo.gob.ar/p%C3%A1gina%20con%20espacios"],
     ["http://ejemplo.gob.ar/a%20b#c", "http://ejemplo.gob.ar/a%20b#c"],
+    ["http:/ejemplo.gob.ar", "http://ejemplo.gob.ar"],
+    ["//ejemplo.gob.ar/x", "https://ejemplo.gob.ar/x"],
+    ["«https://ejemplo.gob.ar/x»,", "https://ejemplo.gob.ar/x"],
+    ["ejemplo.gob.ar:8080/x", "https://ejemplo.gob.ar:8080/x"],
+    ["ejemplo.gob.ar/mapa?f={a|b}", "https://ejemplo.gob.ar/mapa?f=%7Ba%7Cb%7D"],
+    ["https://localhost", "https://localhost"],
+    ["año.ar/ñandú", "https://xn--ao-zja.ar/%C3%B1and%C3%BA"],
   ]) {
     assert.equal(ctx.normalizarUrl(antes), despues);
     assert.equal(problema({ name: "url", value: despues }), "");
   }
-  for (const value of ["hola", "https://hola", "ftp://ejemplo.gob.ar", "https://"]) assert.match(problema({ name: "url", value: ctx.normalizarUrl(value) }), /dirección web/, value);
+  for (const value of ["hola", "ftp://ejemplo.gob.ar", "https://"]) assert.match(problema({ name: "url", value: ctx.normalizarUrl(value) }), /dirección web/, value);
 });
 
 test("cada campo dice qué le falta", () => {
-  assert.match(problema({ name: "descripcion", value: "Muy corta", minLength: 20 }), /al menos 20 caracteres \(van 9\)/);
+  assert.match(problema({ name: "nombre", value: "A", minLength: 2 }), /al menos 2 caracteres \(van 1\)/);
   assert.match(problema({ name: "nombre", value: "   " }), /completá/);
   assert.match(problema({ name: "tipo", value: "", tagName: "SELECT" }), /elegí/);
   assert.equal(problema({ name: "url", value: "", required: false }), "");
   assert.match(problema({ name: "valor", value: "a@b" }, "email"), /correo válido/);
-  assert.match(problema({ name: "valor", value: "a@b.ar" }, "github"), /elegí «Correo»/);
   assert.match(problema({ name: "id", value: "Con Espacios" }), /minúsculas/);
+});
+
+test("la descripción no tiene un largo mínimo", () => {
+  assert.equal(vm.runInContext("schema.properties.descripcion.minLength", ctx), 1);
+  assert.doesNotMatch(leer("web/agregar.html").match(/<textarea name="descripcion"[^>]*>/)[0], /minlength/);
+});
+
+test("el contacto acepta correos, direcciones y usuarios de GitHub", () => {
+  assert.equal(ctx.normalizarContacto("mailto:a@ejemplo.ar", ""), "a@ejemplo.ar");
+  assert.equal(ctx.normalizarContacto("@datosgobar", "github"), "https://github.com/datosgobar");
+  assert.equal(ctx.normalizarContacto("www.ejemplo.ar", "sitio_web"), "https://www.ejemplo.ar");
 });
 
 test("tecnologías y etiquetas se acomodan solas", () => {

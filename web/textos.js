@@ -118,7 +118,7 @@ const TEXTOS = {
   "form.organizacion": "Organización, equipo o persona que lo desarrolla",
   "form.tipo_organizacion": "Tipo de organización",
   "form.descripcion": "Descripción",
-  "form.descripcion_ayuda": "Contá qué hace y cómo usa los datos, en 20 a 1200 caracteres.",
+  "form.descripcion_ayuda": "Contá qué hace y cómo usa los datos, en hasta 1200 caracteres.",
   "form.tipo_desarrollo": "Tipo de desarrollo",
   "form.tipo_desarrollo_ayuda": "Elegí al menos uno.",
   "form.elegir": "Elegir…",
@@ -171,7 +171,6 @@ const TEXTOS = {
   "error.contacto": "Agregá al menos un contacto.",
   "error.correo": "no es un correo válido. Ejemplo: nombre@ejemplo.gob.ar.",
   "error.url": "no es una dirección web válida. Ejemplo: https://www.ejemplo.gob.ar.",
-  "error.contacto_correo": "es un correo: elegí «Correo» en Tipo, o poné una dirección web.",
   "error.formato": "sacá los signos de «{valor}»; van solo letras, números y guiones.",
 
   // --- Resultado del formulario ---
