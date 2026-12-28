@@ -26,6 +26,12 @@ jobs:
       - run: python scripts/catalogo.py
       - run: python scripts/portales.py   # portales Andino activos para ecosistema.html
       - run: node --test tests/*.test.mjs
+      # Pages deja cada archivo 10 minutos en la caché del navegador: con ?v=<commit>
+      # una página nueva nunca usa scripts, estilos o datos de la versión anterior.
+      - name: Versionar los archivos del sitio
+        run: |
+          perl -pi -e 's/((?:src|href)="[\w-]+\.(?:js|css))"/$1?v=$ENV{GITHUB_SHA}"/g' web/*.html
+          perl -pi -e 's/(fetch\("data\/[\w-]+\.json)"/$1?v=$ENV{GITHUB_SHA}"/g' web/*.js
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
