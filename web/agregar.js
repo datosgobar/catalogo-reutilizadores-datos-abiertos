@@ -8,14 +8,16 @@ const campo = (n) => form.querySelector(`.campos [name="${n}"]`);
 
 // --- YAML ------------------------------------------------------------------
 // Serializador a mano para esta estructura fija, sin depender de una librería YAML.
-const simple = (s) => /^[a-z0-9]+([-._][a-z0-9]+)*$/.test(s); // ids, enums, tecnologías
+// Sin comillas solo lo que YAML lee como texto: "2024" sería un número y "no", un booleano.
+const simple = (s) => /^[a-z][a-z0-9]*([-._][a-z0-9]+)*$/.test(s) && !/^(y|n|yes|no|true|false|on|off|null)$/.test(s);
 const escalar = (s) => (simple(s) ? s : JSON.stringify(s)); // JSON string == YAML double-quoted
-const bloque = (s) => ">\n" + s.replace(/\s+/g, " ").trim().match(/.{1,78}(\s|$)/g).map((l) => "  " + l.trim()).join("\n");
+// Líneas de hasta 78 caracteres; una palabra más larga (una URL) va entera en su línea.
+const bloque = (s) => ">-\n" + s.replace(/\s+/g, " ").trim().match(/.{1,78}(\s|$)|\S+/g).map((l) => "  " + l.trim()).join("\n");
 
 function aYaml(f) {
   const obj = (o) => Object.entries(o).filter(([, v]) => v).map(([k, v], i) => `${i ? "    " : "  - "}${k}: ${escalar(v)}`).join("\n");
   const partes = [
-    `id: ${f.id}`,
+    `id: ${escalar(f.id)}`,
     `nombre: ${escalar(f.nombre)}`,
     `organizacion: ${escalar(f.organizacion)}`,
     `tipo_organizacion: ${f.tipo_organizacion}`,
@@ -36,8 +38,8 @@ function aYaml(f) {
 }
 
 // --- formulario ------------------------------------------------------------
-const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const separar = (s) => s.split(",").map((t) => t.trim()).filter(Boolean);
+const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-/, "").slice(0, 80).replace(/-$/, "");
+const separar = (s) => [...new Set(s.split(",").map((t) => t.trim()).filter(Boolean))];
 
 function llenarVocabularios(raiz, defs) {
   for (const el of raiz.querySelectorAll("[data-vocab]")) {
@@ -78,25 +80,102 @@ function leerFormulario() {
   };
 }
 
-// Validación propia de lo que HTML5 no cubre. La validación definitiva la hace el schema en CI.
-function validar(f) {
-  const errores = [];
-  if (!form.checkValidity()) errores.push(t("error.campos"));
-  if (!f.tipo_desarrollo.length) errores.push(t("error.tipo_desarrollo"));
-  if (!f.datos_utilizados.length) errores.push(t("error.fuente"));
-  if (!f.enlaces.length) errores.push(t("error.enlace"));
-  if (!f.contactos.length) errores.push(t("error.contacto"));
-  for (const c of f.contactos) {
-    if (c.tipo === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.valor)) errores.push(t("error.correo", { valor: c.valor }));
-    if (c.tipo && c.tipo !== "email" && !/^https?:\/\//.test(c.valor)) errores.push(t("error.url", { valor: c.valor }));
+// --- verificación ----------------------------------------------------------
+// Cada campo dice qué le falta, con los mismos límites que el schema (los atributos del HTML
+// y los patrones de schema.json). La validación definitiva la hace el schema en CI.
+let schema;
+
+// "www.ejemplo.gob.ar" → "https://www.ejemplo.gob.ar", y codifica espacios y tildes, que el schema no acepta.
+function normalizarUrl(s) {
+  s = s.trim();
+  if (/^[\w-]+(\.[\w-]+)+(:\d+)?([/?#]|$)/.test(s)) s = "https://" + s;
+  s = s.replace(/^https?:/i, (p) => p.toLowerCase());
+  if (!/^https?:\/\//.test(s) || !/[^\w\-.~:/?#@!$&'()*+,;=%]/.test(s)) return s;
+  try { return new URL(s).href.replace(/[|^`{}"<>\\[\]]/g, encodeURIComponent); } catch { return s; }
+}
+const esUrl = (s) => { try { const u = new URL(s); return /^https?:$/.test(u.protocol) && /[^.]\.[^.]/.test(u.hostname) && !/\s/.test(s); } catch { return false; } };
+
+// "Power BI, Análisis" → "power-bi, analisis".
+const normalizarLista = (s) => separar(s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\S\n]*,\s*/g, ",").trim().replace(/[\s_]+/g, "-")).join(", ");
+
+const esContacto = (el) => el.name === "valor";
+const esLista = (el) => el.name === "tecnologias" || el.name === "etiquetas";
+const tipoContacto = (el) => el.closest(".fila").querySelector("[name=tipo]").value;
+
+function normalizarCampo(el) {
+  let v = el.value.trim();
+  if (el.name === "url" || (esContacto(el) && !v.includes("@"))) v = normalizarUrl(v);
+  if (esLista(el)) v = normalizarLista(v);
+  if (v !== el.value) el.value = v;
+}
+
+// Qué le falta a un campo, o "" si está bien. `tipo` es el tipo elegido en la fila de contacto.
+function problema(el, tipo = "") {
+  const v = el.value.trim();
+  if (!v) return el.required ? t(el.tagName === "SELECT" ? "error.elegir" : "error.vacio") : "";
+  if (el.minLength > 0 && v.length < el.minLength) return t("error.corto", { min: el.minLength, n: v.length });
+  if (el.maxLength > 0 && v.length > el.maxLength) return t("error.largo", { max: el.maxLength, n: v.length });
+  if (el.name === "url" && !esUrl(v)) return t("error.url");
+  if (esContacto(el) && tipo === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return t("error.correo");
+  if (esContacto(el) && tipo && tipo !== "email" && !esUrl(v)) return t(v.includes("@") ? "error.contacto_correo" : "error.url");
+  if (el.name === "id" && !new RegExp(schema.properties.id.pattern).test(v)) return t("error.id");
+  if (esLista(el)) {
+    const malos = separar(v).filter((x) => !new RegExp(schema.properties[el.name].items.pattern).test(x));
+    if (malos.length) return t("error.formato", { valor: malos.join(", ") });
   }
-  for (const v of [...f.tecnologias, ...f.etiquetas]) if (!simple(v)) errores.push(t("error.formato", { valor: v }));
-  return errores;
+  return "";
+}
+
+// Escribe (o saca) el mensaje debajo del campo.
+function mostrar(caja, mensaje) {
+  let aviso = caja.querySelector(".campo__error");
+  if (!aviso && mensaje) caja.append(aviso = Object.assign(document.createElement("small"), { className: "campo__error" }));
+  if (aviso) { aviso.textContent = mensaje; aviso.hidden = !mensaje; }
+}
+
+function revisarCampo(el) {
+  const mensaje = problema(el, esContacto(el) ? tipoContacto(el) : "");
+  el.setCustomValidity(mensaje); // marca el borde (:invalid)
+  el.setAttribute("aria-invalid", !!mensaje);
+  mostrar(el.closest(".campo"), mensaje);
+  return mensaje;
+}
+
+const camposDeTexto = () => [...form.querySelectorAll("input[name]:not([type=checkbox]), select[name], textarea[name]")];
+const opciones = form.querySelector(".opciones");
+const revisarOpciones = () => {
+  const mensaje = opciones.querySelector(":checked") ? "" : t("error.tipo_desarrollo");
+  mostrar(opciones.closest(".campo"), mensaje);
+  return mensaje;
+};
+
+// Nombre del campo para el resumen: "Enlace 2 · URL".
+function rotulo(el) {
+  const nombre = el.closest(".campo").querySelector("[data-t]").textContent;
+  const fila = el.closest(".fila");
+  return fila ? `${fila.dataset.rotulo} ${[...fila.parentElement.querySelectorAll(".fila")].indexOf(fila) + 1} · ${nombre}` : nombre;
+}
+
+// Revisa todo el formulario: devuelve los errores para el resumen y el primer campo a corregir.
+function revisar() {
+  const errores = [];
+  let primero;
+  const anotar = (texto, el) => { errores.push(texto); primero ??= el; };
+  for (const el of [...camposDeTexto(), opciones].sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1))) {
+    if (el !== opciones) normalizarCampo(el);
+    const mensaje = el === opciones ? revisarOpciones() : revisarCampo(el);
+    if (mensaje) anotar(`${rotulo(el)}: ${mensaje}`, el === opciones ? el.querySelector("input") : el);
+  }
+  for (const [id, clave] of [["datos_utilizados", "error.fuente"], ["enlaces", "error.enlace"], ["contactos", "error.contacto"]]) {
+    if (!$(id).querySelector(".fila")) anotar(t(clave), $(id).querySelector(".agregar"));
+  }
+  return { errores, primero };
 }
 
 async function iniciar() {
   aplicarTextos();
-  const defs = (await (await fetch("data/schema.json")).json()).$defs;
+  schema = await (await fetch("data/schema.json")).json();
+  const defs = schema.$defs;
   llenarVocabularios(form, defs);
   for (const id of ["datos_utilizados", "enlaces", "contactos"]) {
     agregarFila($(id), defs);
@@ -110,16 +189,28 @@ async function iniciar() {
   });
   campo("id").addEventListener("input", () => (campo("id").dataset.manual = "1"));
 
+  // Al salir de un campo se corrige lo obvio y se avisa si quedó mal; al escribir, se saca el aviso ya resuelto.
+  form.addEventListener("change", (ev) => {
+    const el = ev.target;
+    if (el.type === "checkbox") return void (form.classList.contains("validado") && revisarOpciones());
+    normalizarCampo(el);
+    if (el.value || el.hasAttribute("aria-invalid")) revisarCampo(el);
+    const valor = el.name === "tipo" && el.closest(".fila").querySelector("[name=valor]");
+    if (valor?.value) { normalizarCampo(valor); revisarCampo(valor); }
+    if (el === campo("nombre") && campo("id").hasAttribute("aria-invalid")) revisarCampo(campo("id"));
+  });
+  form.addEventListener("input", (ev) => { if (ev.target.getAttribute("aria-invalid") === "true") revisarCampo(ev.target); });
+
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const f = leerFormulario();
-    const errores = validar(f);
+    const { errores, primero } = revisar();
     form.classList.add("validado");
     $("errores").hidden = !errores.length;
     $("errores").innerHTML = `<strong>${esc(errores.length === 1 ? t("error.titulo_uno") : t("error.titulo_varios", { n: errores.length }))}</strong><ul>${errores.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`;
     $("resultado").hidden = !!errores.length;
-    if (errores.length) return;
+    if (errores.length) return primero.focus();
 
+    const f = leerFormulario();
     const yaml = aYaml(f);
     const archivo = `items/${f.id}.yml`;
     $("resultado-texto").innerHTML = th("resultado.texto", { archivo }).replace(esc(archivo), `<code>${esc(archivo)}</code>`);
