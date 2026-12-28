@@ -38,6 +38,7 @@ items/*.yml  ──►  scripts/catalogo.py  ──►  web/data/items.json  ─
 | `web/` | El sitio estático (páginas en la tabla de arriba). `red.html` usa d3 desde cdnjs; el resto no tiene dependencias. |
 | `web/config.js` | URL del repo y correo institucional. |
 | `web/textos.js` | Textos visibles del sitio y etiquetas de los vocabularios. |
+| `tests/` | Pruebas de los filtros. Se corren con `node --test tests/*.test.mjs`; no llevan dependencias. |
 | `docs/modelo-de-datos.md` | Descripción de cada campo y de cada valor de vocabulario. |
 | `.github/workflows/catalogo.yml` | Valida las fichas en cada PR y en cada push; en `main` además publica en GitHub Pages. |
 
