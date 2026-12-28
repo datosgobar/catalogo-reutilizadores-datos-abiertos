@@ -37,6 +37,7 @@ items/*.yml  ──►  scripts/catalogo.py  ──►  web/data/items.json  ─
 | `schemas/item.schema.json` | Campos, reglas y vocabularios (valores permitidos). Única fuente de verdad. |
 | `scripts/catalogo.py` | Valida las fichas y genera `web/data/`. Lo corre CI en cada PR. |
 | `scripts/portales.py` | Genera `web/data/portales.json` con los portales Andino activos, desde la API de datos.gob.ar. Si la API no responde usa `scripts/portales.respaldo.json`. Lo corre CI al publicar. |
+| `scripts/estado.py` | Revisa si los enlaces de cada ficha siguen funcionando y muestra un informe. No modifica las fichas. |
 | `web/` | El sitio estático (páginas en la tabla de arriba). `red.html` usa d3 desde cdnjs; el resto no tiene dependencias. |
 | `web/config.js` | URL del repo y correo institucional. |
 | `web/textos.js` | Textos visibles del sitio y etiquetas de los vocabularios. |
