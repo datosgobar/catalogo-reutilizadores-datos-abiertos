@@ -24,6 +24,7 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - run: python scripts/catalogo.py
       - run: python scripts/portales.py   # portales Andino activos para ecosistema.html
+      - run: node --test tests/*.test.mjs
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

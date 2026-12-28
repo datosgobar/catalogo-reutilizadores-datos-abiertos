@@ -5,14 +5,20 @@
 const FACETAS = ["tipo_organizacion", "organizacion", "tipo_desarrollo", "tecnologias", "etiquetas"];
 const valoresFaceta = (item, campo) => [item[campo] ?? []].flat();
 
+// Cada valor va en su propio parámetro (?organizacion=A&organizacion=B) porque los nombres
+// de organización pueden llevar comas. En las demás facetas no hay comas: ahí se siguen
+// aceptando los enlaces viejos, que juntaban los valores (?tipo_desarrollo=mapa,tablero).
 function leerFiltros(params) {
   const filtros = {};
-  for (const campo of FACETAS) if (params.get(campo)) filtros[campo] = new Set(params.get(campo).split(","));
+  for (const campo of FACETAS) {
+    const valores = params.getAll(campo).flatMap((v) => (campo === "organizacion" ? v : v.split(","))).filter(Boolean);
+    if (valores.length) filtros[campo] = new Set(valores);
+  }
   return filtros;
 }
 
 function escribirFiltros(params, filtros) {
-  for (const [campo, valores] of Object.entries(filtros)) if (valores.size) params.set(campo, [...valores].join(","));
+  for (const [campo, valores] of Object.entries(filtros)) for (const v of valores) params.append(campo, v);
   return params;
 }
 
