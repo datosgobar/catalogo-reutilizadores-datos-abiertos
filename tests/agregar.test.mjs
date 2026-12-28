@@ -6,8 +6,8 @@ import vm from "node:vm";
 const raiz = new URL("../", import.meta.url);
 const leer = (ruta) => readFileSync(new URL(ruta, raiz), "utf8");
 // agregar.js se inicia solo: el DOM es de utilería y el fetch nunca responde.
-const nodo = { checkValidity: () => true, querySelector: () => null };
-const ctx = vm.createContext({ document: { getElementById: () => nodo, querySelectorAll: () => [] }, fetch: () => new Promise(() => {}) });
+const nodo = { querySelector: () => null };
+const ctx = vm.createContext({ URL, document: { getElementById: () => nodo, querySelectorAll: () => [] }, fetch: () => new Promise(() => {}) });
 vm.runInContext(leer("web/textos.js"), ctx);
 vm.runInContext(leer("web/agregar.js"), ctx);
 vm.runInContext(`schema = ${leer("schemas/item.schema.json")}`, ctx);
@@ -32,11 +32,37 @@ test("una URL larga en la descripción no se corta", () => {
   assert.equal(bloque.trim().split(/\n\s*/).join(" "), descripcion);
 });
 
-test("rechaza lo mismo que el schema", () => {
-  const errores = (cambios) => ctx.validar(ficha(cambios)).length;
-  assert.equal(errores({}), 0);
-  assert.equal(errores({ tecnologias: ["node.js", "power-bi"] }), 0);
-  for (const cambios of [{ tecnologias: ["power_bi"] }, { etiquetas: ["a.b"] }, { id: "ab" }, { nombre: "" }]) assert.equal(errores(cambios), 1, JSON.stringify(cambios));
+const problema = (el, tipo) => ctx.problema({ tagName: "INPUT", required: true, minLength: -1, maxLength: -1, ...el }, tipo);
+
+test("completa y codifica las direcciones web", () => {
+  for (const [antes, despues] of [
+    ["www.ejemplo.gob.ar", "https://www.ejemplo.gob.ar"],
+    ["ejemplo.gob.ar/datos?a=1", "https://ejemplo.gob.ar/datos?a=1"],
+    [" HTTPS://ejemplo.gob.ar ", "https://ejemplo.gob.ar"],
+    ["https://ejemplo.gob.ar/página con espacios", "https://ejemplo.gob.ar/p%C3%A1gina%20con%20espacios"],
+    ["http://ejemplo.gob.ar/a%20b#c", "http://ejemplo.gob.ar/a%20b#c"],
+  ]) {
+    assert.equal(ctx.normalizarUrl(antes), despues);
+    assert.equal(problema({ name: "url", value: despues }), "");
+  }
+  for (const value of ["hola", "https://hola", "ftp://ejemplo.gob.ar", "https://"]) assert.match(problema({ name: "url", value: ctx.normalizarUrl(value) }), /dirección web/, value);
+});
+
+test("cada campo dice qué le falta", () => {
+  assert.match(problema({ name: "descripcion", value: "Muy corta", minLength: 20 }), /al menos 20 caracteres \(van 9\)/);
+  assert.match(problema({ name: "nombre", value: "   " }), /completá/);
+  assert.match(problema({ name: "tipo", value: "", tagName: "SELECT" }), /elegí/);
+  assert.equal(problema({ name: "url", value: "", required: false }), "");
+  assert.match(problema({ name: "valor", value: "a@b" }, "email"), /correo válido/);
+  assert.match(problema({ name: "valor", value: "a@b.ar" }, "github"), /elegí «Correo»/);
+  assert.match(problema({ name: "id", value: "Con Espacios" }), /minúsculas/);
+});
+
+test("tecnologías y etiquetas se acomodan solas", () => {
+  const lista = vm.runInContext('normalizarLista("Power BI, node.js, Análisis_de datos,, power_bi")', ctx);
+  assert.equal(lista, "power-bi, node.js, analisis-de-datos");
+  assert.equal(problema({ name: "tecnologias", value: lista }), "");
+  assert.match(problema({ name: "tecnologias", value: "python, c++" }), /«c\+\+»/);
 });
 
 test("los valores repetidos se cargan una sola vez y el identificador no pasa de 80", () => {
