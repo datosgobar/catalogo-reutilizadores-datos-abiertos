@@ -12,7 +12,7 @@ un archivo `items/<id>.yml`. Las reglas exactas están en
 | `nombre` | Sí | texto | Nombre de la herramienta (no de la organización). |
 | `organizacion` | Sí | texto | Quién la desarrolla. Escribirlo igual en todas sus fichas. |
 | `tipo_organizacion` | Sí | vocabulario | Un solo valor. |
-| `descripcion` | Sí | texto (20 a 1200 caracteres) | Qué hace y cómo usa los datos. |
+| `descripcion` | Sí | texto (hasta 1200 caracteres) | Qué hace y cómo usa los datos. |
 | `tipo_desarrollo` | Sí | lista de vocabulario | Qué **es** el producto. Uno o más valores. |
 | `datos_utilizados` | Sí | lista (mín. 1) | Cada uno: `nombre`, `tipo` (vocabulario) y `url` opcional. |
 | `enlaces` | Sí | lista (mín. 1) | Cada uno: `url` (http/https) y `tipo` (vocabulario). |

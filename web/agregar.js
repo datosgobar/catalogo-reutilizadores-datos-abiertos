@@ -85,15 +85,19 @@ function leerFormulario() {
 // y los patrones de schema.json). La validación definitiva la hace el schema en CI.
 let schema;
 
-// "www.ejemplo.gob.ar" → "https://www.ejemplo.gob.ar", y codifica espacios y tildes, que el schema no acepta.
+// Acepta la dirección como venga y la deja como la pide el schema: "www.ejemplo.gob.ar" →
+// "https://www.ejemplo.gob.ar". También arregla "http:/", comillas o comas pegadas al copiar,
+// y codifica espacios, tildes y eñes.
 function normalizarUrl(s) {
-  s = s.trim();
-  if (/^[\w-]+(\.[\w-]+)+(:\d+)?([/?#]|$)/.test(s)) s = "https://" + s;
-  s = s.replace(/^https?:/i, (p) => p.toLowerCase());
+  s = s.trim().replace(/^[<("'“«]+|[>"'”»,;]+$/g, "").trim()
+    .replace(/^(https?):\/*/i, (_, p) => p.toLowerCase() + "://").replace(/^\/\//, "https://");
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s) && /[^.\s]\.[^.\s]/.test(s) && !/^[^/]*@/.test(s)) s = "https://" + s;
+  else if (/^[^/:\s]+\.[^/:\s]+:\d+(\/|$)/.test(s)) s = "https://" + s; // dominio con puerto
   if (!/^https?:\/\//.test(s) || !/[^\w\-.~:/?#@!$&'()*+,;=%]/.test(s)) return s;
   try { return new URL(s).href.replace(/[|^`{}"<>\\[\]]/g, encodeURIComponent); } catch { return s; }
 }
-const esUrl = (s) => { try { const u = new URL(s); return /^https?:$/.test(u.protocol) && /[^.]\.[^.]/.test(u.hostname) && !/\s/.test(s); } catch { return false; } };
+const esUrl = (s) => { try { return /^https?:$/.test(new URL(s).protocol) && !/\s/.test(s); } catch { return false; } };
+const esCorreo = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
 
 // "Power BI, Análisis" → "power-bi, analisis".
 const normalizarLista = (s) => separar(s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\S\n]*,\s*/g, ",").trim().replace(/[\s_]+/g, "-")).join(", ");
@@ -102,9 +106,20 @@ const esContacto = (el) => el.name === "valor";
 const esLista = (el) => el.name === "tecnologias" || el.name === "etiquetas";
 const tipoContacto = (el) => el.closest(".fila").querySelector("[name=tipo]").value;
 
+// El contacto puede ser un correo, una dirección web o un usuario de GitHub.
+function normalizarContacto(s, tipo) {
+  s = s.trim().replace(/^mailto:/i, "");
+  if (tipo === "github" && /^@?[a-z\d-]+$/i.test(s)) return "https://github.com/" + s.replace("@", "");
+  return s.includes("@") ? s : normalizarUrl(s);
+}
+
 function normalizarCampo(el) {
   let v = el.value.trim();
-  if (el.name === "url" || (esContacto(el) && !v.includes("@"))) v = normalizarUrl(v);
+  if (el.name === "url") v = normalizarUrl(v);
+  if (esContacto(el)) {
+    v = normalizarContacto(v, tipoContacto(el));
+    if (esCorreo(v)) el.closest(".fila").querySelector("[name=tipo]").value = "email"; // no hace falta que lo elijan
+  }
   if (esLista(el)) v = normalizarLista(v);
   if (v !== el.value) el.value = v;
 }
@@ -116,8 +131,8 @@ function problema(el, tipo = "") {
   if (el.minLength > 0 && v.length < el.minLength) return t("error.corto", { min: el.minLength, n: v.length });
   if (el.maxLength > 0 && v.length > el.maxLength) return t("error.largo", { max: el.maxLength, n: v.length });
   if (el.name === "url" && !esUrl(v)) return t("error.url");
-  if (esContacto(el) && tipo === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return t("error.correo");
-  if (esContacto(el) && tipo && tipo !== "email" && !esUrl(v)) return t(v.includes("@") ? "error.contacto_correo" : "error.url");
+  if (esContacto(el) && tipo === "email" && !esCorreo(v)) return t("error.correo");
+  if (esContacto(el) && tipo && tipo !== "email" && !esUrl(v)) return t("error.url");
   if (el.name === "id" && !new RegExp(schema.properties.id.pattern).test(v)) return t("error.id");
   if (esLista(el)) {
     const malos = separar(v).filter((x) => !new RegExp(schema.properties[el.name].items.pattern).test(x));
@@ -197,6 +212,8 @@ async function iniciar() {
     if (el.value || el.hasAttribute("aria-invalid")) revisarCampo(el);
     const valor = el.name === "tipo" && el.closest(".fila").querySelector("[name=valor]");
     if (valor?.value) { normalizarCampo(valor); revisarCampo(valor); }
+    // Si el contacto era un correo, el tipo se eligió solo: se saca su aviso.
+    if (esContacto(el) && tipoContacto(el)) revisarCampo(el.closest(".fila").querySelector("[name=tipo]"));
     if (el === campo("nombre") && campo("id").hasAttribute("aria-invalid")) revisarCampo(campo("id"));
   });
   form.addEventListener("input", (ev) => { if (ev.target.getAttribute("aria-invalid") === "true") revisarCampo(ev.target); });
