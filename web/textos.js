@@ -86,13 +86,13 @@ const TEXTOS = {
   // --- Acerca del catálogo (acerca.html) ---
   "acerca.titulo_pestana": "Acerca · Catálogo de Reutilizadores de Datos Abiertos",
   "acerca.titulo": "Acerca del catálogo",
-  "acerca.bajada": "Lo mantiene la Dirección de Datos Abiertos para mostrar qué se hace con los datos públicos.",
+  "acerca.bajada": "La Dirección de Datos Abiertos recopila proyectos que utilizan los datos del portal y sus APIs para mostrar el trabajo que realizan la comunidad y distintos organismos con ellos.",
   "acerca.que_es_titulo": "Qué es",
   "acerca.que_es_texto": "El catálogo reúne tableros, mapas, aplicaciones, APIs e investigaciones que trabajan con datos públicos argentinos. Hay proyectos de personas, universidades, empresas, organizaciones y organismos del Estado.",
   "acerca.verificado_titulo": "Qué significa «Verificado»",
   "acerca.verificado_texto": "Que comprobamos, en el sitio o en el código del proyecto, que usa datos o APIs de datos.gob.ar. En las demás fichas todavía no está confirmado.",
   "acerca.participar_titulo": "Cómo sumar o corregir un proyecto",
-  "acerca.participar_texto": "Para sumar un proyecto, [completá el formulario]. El equipo revisa cada solicitud antes de publicarla.",
+  "acerca.participar_texto": "Para sumar un proyecto, [completá el formulario] y enviá el YAML por correo o subilo como PR a [nuestro GitHub]. El equipo revisa cada solicitud antes de publicarla.",
   "acerca.corregir_texto": "Para corregir una ficha o pedir que la saquemos, escribinos a [datosargentina@sicyt.gob.ar].",
   "acerca.enlaces_titulo": "Otros sitios de la Dirección",
 
@@ -217,9 +217,9 @@ const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // Texto plano con los {datos} reemplazados.
 const t = (clave, datos = {}) => (TEXTOS[clave] ?? clave).replace(/\{(\w+)\}/g, (_, k) => datos[k] ?? "");
 
-// Texto como HTML seguro: escapa, y aplica *cursiva* y [enlace] (a `href`).
-const th = (clave, datos, href = "") =>
-  esc(t(clave, datos)).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\[(.+?)\]/g, `<a href="${esc(href)}">$1</a>`);
+// Texto como HTML seguro: escapa, y aplica *cursiva* y [enlace] (a `href`; si hay varios, separados por espacios).
+const th = (clave, datos, href = "", hrefs = href.split(" ")) =>
+  esc(t(clave, datos)).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\[(.+?)\]/g, (_, x) => `<a href="${esc(hrefs.shift())}">${x}</a>`);
 
 // Completa el HTML: data-t (contenido), data-t-placeholder, data-t-content, data-t-rotulo, data-t-aria.
 function aplicarTextos(raiz = document) {
