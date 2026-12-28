@@ -129,6 +129,7 @@ a:hover { color: var(--navy); }
 /* Acerca */
 .formulario .tarjeta h2 { margin-bottom: 12px; font-size: 19px; color: var(--navy); }
 .formulario .tarjeta > p { max-width: 65ch; text-wrap: pretty; }
+.formulario .tarjeta > p + p { margin-top: 10px; }
 .enlaces-acerca { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .enlaces-acerca span { color: var(--tenue); }
 

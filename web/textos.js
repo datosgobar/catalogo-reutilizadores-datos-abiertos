@@ -83,13 +83,18 @@ const TEXTOS = {
   "catalogo.ecosistema": "Ecosistema datos.gob.ar",
   "catalogo.secciones": "Secciones",
 
-  // --- Acerca del catálogo (acerca.html). Por definir. ---
+  // --- Acerca del catálogo (acerca.html) ---
   "acerca.titulo_pestana": "Acerca · Catálogo de Reutilizadores de Datos Abiertos",
   "acerca.titulo": "Acerca del catálogo",
-  "acerca.bajada": "Por definir: una línea sobre quién arma el catálogo y para qué.",
+  "acerca.bajada": "Lo mantiene la Dirección de Datos Abiertos para mostrar qué se hace con los datos públicos.",
   "acerca.que_es_titulo": "Qué es",
-  "acerca.que_es_texto": "Por definir: breve explicación del catálogo y de la Dirección.",
-  "acerca.enlaces_titulo": "Otras secciones de la Dirección",
+  "acerca.que_es_texto": "El catálogo reúne tableros, mapas, aplicaciones, APIs e investigaciones que trabajan con datos públicos argentinos. Hay proyectos de personas, universidades, empresas, organizaciones y organismos del Estado.",
+  "acerca.verificado_titulo": "Qué significa «Verificado»",
+  "acerca.verificado_texto": "Que comprobamos, en el sitio o en el código del proyecto, que usa datos o APIs de datos.gob.ar. En las demás fichas todavía no está confirmado.",
+  "acerca.participar_titulo": "Cómo sumar o corregir un proyecto",
+  "acerca.participar_texto": "Para sumar un proyecto, [completá el formulario]. El equipo revisa cada solicitud antes de publicarla.",
+  "acerca.corregir_texto": "Para corregir una ficha o pedir que la saquemos, escribinos a [datosargentina@sicyt.gob.ar].",
+  "acerca.enlaces_titulo": "Otros sitios de la Dirección",
 
   // --- Ficha abierta (rótulos de cada bloque) ---
   "ficha.datos": "Datos",
@@ -187,10 +192,12 @@ const TEXTOS = {
 };
 
 // Enlaces de la página "Acerca del catálogo" (acerca.html), en este orden.
-// `descripcion` es opcional. Por definir.
+// `descripcion` es opcional.
 const ENLACES_ACERCA = [
-  { texto: "Por definir: sección 1", url: "#", descripcion: "" },
-  { texto: "Por definir: sección 2", url: "#", descripcion: "" },
+  { texto: "Portal Nacional de Datos Públicos", url: "https://datos.gob.ar/", descripcion: "Datos del Estado para descargar y usar." },
+  { texto: "Dirección de Datos Abiertos", url: "https://www.argentina.gob.ar/datos-abiertos", descripcion: "Qué hace la Dirección." },
+  { texto: "Recursos para abrir y usar datos públicos", url: "https://datosgobar.github.io/", descripcion: "Guías, documentación de las APIs y herramientas." },
+  { texto: "Datos Argentina en GitHub", url: "https://github.com/datosgobar", descripcion: "Código de las herramientas." },
 ];
 
 // Etiquetas legibles de cada valor de vocabulario. Los valores permitidos viven
