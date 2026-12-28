@@ -1,0 +1,82 @@
+[
+ {
+  "nombre": "MinCyT",
+  "url": "http://datasets.datos.mincyt.gob.ar",
+  "dominio": "datasets.datos.mincyt.gob.ar"
+ },
+ {
+  "nombre": "Acumar",
+  "url": "https://datos.acumar.gob.ar",
+  "dominio": "datos.acumar.gob.ar"
+ },
+ {
+  "nombre": "ARSAT",
+  "url": "https://datos.arsat.com.ar",
+  "dominio": "datos.arsat.com.ar"
+ },
+ {
+  "nombre": "Cultura",
+  "url": "https://datos.cultura.gob.ar",
+  "dominio": "datos.cultura.gob.ar"
+ },
+ {
+  "nombre": "ENERGIA",
+  "url": "https://datos.energia.gob.ar",
+  "dominio": "datos.energia.gob.ar"
+ },
+ {
+  "nombre": "Ministerio de Justicia",
+  "url": "https://datos.jus.gob.ar",
+  "dominio": "datos.jus.gob.ar"
+ },
+ {
+  "nombre": "Agro",
+  "url": "https://datos.magyp.gob.ar",
+  "dominio": "datos.magyp.gob.ar"
+ },
+ {
+  "nombre": "Defensa",
+  "url": "http://datos.mindef.gov.ar",
+  "dominio": "datos.mindef.gov.ar"
+ },
+ {
+  "nombre": "Ministerio del interior",
+  "url": "https://datos.mininterior.gob.ar",
+  "dominio": "datos.mininterior.gob.ar"
+ },
+ {
+  "nombre": "PAMI",
+  "url": "https://datos.pami.org.ar",
+  "dominio": "datos.pami.org.ar"
+ },
+ {
+  "nombre": "Salud",
+  "url": "https://datos.salud.gob.ar",
+  "dominio": "datos.salud.gob.ar"
+ },
+ {
+  "nombre": "Transporte",
+  "url": "https://datos.transporte.gob.ar",
+  "dominio": "datos.transporte.gob.ar"
+ },
+ {
+  "nombre": "Turismo",
+  "url": "http://datos.yvera.gob.ar",
+  "dominio": "datos.yvera.gob.ar"
+ },
+ {
+  "nombre": "Ex Desarrollo Social (secretaría de niñez...)",
+  "url": "https://datosabiertos.desarrollosocial.gob.ar",
+  "dominio": "datosabiertos.desarrollosocial.gob.ar"
+ },
+ {
+  "nombre": "SSN",
+  "url": "https://datosabiertos.ssn.gob.ar",
+  "dominio": "datosabiertos.ssn.gob.ar"
+ },
+ {
+  "nombre": "ENARGAS",
+  "url": "https://transparencia.enargas.gob.ar",
+  "dominio": "transparencia.enargas.gob.ar"
+ }
+]
