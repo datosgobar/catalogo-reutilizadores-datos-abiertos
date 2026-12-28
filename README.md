@@ -97,4 +97,5 @@ archivo en el Pull Request. En `main`, si todo pasa, publica el sitio.
 
 ## Licencia
 
-Contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Código bajo MIT.
+Las fichas (`items/`) están bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
+El código, bajo [MIT](LICENSE).
