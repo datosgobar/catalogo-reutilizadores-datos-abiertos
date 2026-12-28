@@ -21,7 +21,11 @@ function pasaFiltros(item, filtros) {
 }
 
 // Un <details> por faceta con los valores de `visibles` y cuántos hay de cada uno.
+// Al volver a dibujar se conservan las facetas abiertas y el foco del teclado.
 function renderFiltros(contenedor, visibles, filtros) {
+  const primeraVez = !contenedor.children.length;
+  const abiertas = new Set([...contenedor.querySelectorAll("details[open]")].map((d) => d.dataset.campo));
+  const foco = contenedor.contains(document.activeElement) ? document.activeElement : null;
   contenedor.innerHTML = FACETAS.map((campo) => {
     const conteo = new Map();
     for (const item of visibles) for (const v of valoresFaceta(item, campo)) conteo.set(v, (conteo.get(v) ?? 0) + 1);
@@ -29,10 +33,13 @@ function renderFiltros(contenedor, visibles, filtros) {
     for (const v of activos) if (!conteo.has(v)) conteo.set(v, 0);
     if (!conteo.size) return "";
     const opciones = [...conteo].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
-    return `<details ${activos.size ? "open" : ""}><summary>${esc(t("faceta." + campo))}</summary><div>
+    return `<details data-campo="${campo}" ${(primeraVez ? activos.size : abiertas.has(campo)) ? "open" : ""}><summary>${esc(t("faceta." + campo))}</summary><div>
       ${opciones.map(([v, n]) => `<label><input type="checkbox" data-campo="${campo}" value="${esc(v)}" ${activos.has(v) ? "checked" : ""}> <span>${esc(etiqueta(campo, v))}</span> <small>${n}</small></label>`).join("")}
     </div></details>`;
   }).join("");
+  if (foco?.dataset.campo) {
+    [...contenedor.querySelectorAll("input")].find((i) => i.dataset.campo === foco.dataset.campo && i.value === foco.value)?.focus({ preventScroll: true });
+  }
 }
 
 // Marca o desmarca el valor del checkbox que cambió.

@@ -84,6 +84,8 @@ function render() {
     + (paginas > 1 ? ` · ${esc(t("pag.de", { n: estado.pagina, total: paginas }))}` : "");
   renderFiltros($("filtros"), visibles, estado.filtros);
   renderPaginacion(visibles.length, paginas);
+  // Al volver a dibujar la lista el foco del teclado queda en la misma ficha.
+  const enfocada = $("lista").contains(document.activeElement) ? document.activeElement.dataset.id : null;
   $("lista").innerHTML = visibles.length
     ? pagina.map((item) => `
       <li id="${esc(item.id)}" class="ficha">
@@ -100,6 +102,7 @@ function render() {
         ${estado.abierto === item.id ? renderDetalle(item) : ""}
       </li>`).join("")
     : `<li class="vacio"><strong>${esc(t("catalogo.vacio_titulo"))}</strong> ${th("catalogo.vacio_texto", {}, "agregar.html")}</li>`;
+  if (enfocada) $("lista").querySelector(`button[data-id="${CSS.escape(enfocada)}"]`)?.focus({ preventScroll: true });
   escribirURL();
 }
 
@@ -136,6 +139,7 @@ async function iniciar() {
     if (!b || b.disabled) return;
     estado.pagina = Number(b.dataset.pagina);
     render();
+    $("paginacion").querySelector("[aria-current]")?.focus({ preventScroll: true });
     $("estado").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 
