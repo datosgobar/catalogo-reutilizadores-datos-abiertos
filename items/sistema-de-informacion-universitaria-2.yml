@@ -1,6 +1,6 @@
 id: sistema-de-informacion-universitaria-2
-nombre: Sistema de Información Universitaria
-organizacion: Interior - Ambiente
+nombre: SIU - Otros proyectos
+organizacion: Consejo Interuniversitario Nacional
 tipo_organizacion: gobierno
 descripcion: >-
   Listado de otros proyectos del SIU, como bibliotecas, estadísticas de alumnos, infraestructura
@@ -22,5 +22,4 @@ etiquetas:
 verificacion:
   estado: no_verificado
   evidencia: >-
-    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. La ficha
-    figura en Interior - Ambiente, pero el SIU es del ámbito universitario.
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

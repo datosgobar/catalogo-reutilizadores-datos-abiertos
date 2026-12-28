@@ -1,6 +1,6 @@
 id: sistema-de-informacion-universitaria
-nombre: Sistema de Información Universitaria
-organizacion: Interior - Ambiente
+nombre: SIU - En números
+organizacion: Consejo Interuniversitario Nacional
 tipo_organizacion: gobierno
 descripcion: >-
   Cifras sobre las instituciones que usan los sistemas del SIU en su gestión administrativa y
@@ -22,5 +22,4 @@ etiquetas:
 verificacion:
   estado: no_verificado
   evidencia: >-
-    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. La ficha
-    figura en Interior - Ambiente, pero el SIU es del ámbito universitario.
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

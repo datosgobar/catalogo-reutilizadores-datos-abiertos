@@ -1,6 +1,6 @@
 id: serengon-ar-acc
-nombre: serengon / ar-acc
-organizacion: serengon / ar-acc
+nombre: ar-acc
+organizacion: serengon
 tipo_organizacion: independiente
 descripcion: >-
   Proyecto de código abierto que define un proceso para consumir recursos de datos.gob.ar mediante
