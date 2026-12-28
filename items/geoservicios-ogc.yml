@@ -3,13 +3,12 @@ nombre: GEOServicios OGC
 organizacion: JGM - Innovación, Ciencia y Tecnología - CONAE
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: JGM - Innovación, Ciencia y Tecnología - CONAE. Enlaces
-  internos caídos No se confirmó, con la información disponible en el relevamiento, que esta plataforma
-  reutilice datos o APIs de datos.gob.ar.
+  Servicios de información geoespacial de la CONAE publicados según los estándares del OGC, como WMS
+  y WFS.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://catalogos.conae.gov.ar/catalogo/catalogoGeoServiciosOGC.html#temas
@@ -21,3 +20,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. Enlaces
+    internos caídos.

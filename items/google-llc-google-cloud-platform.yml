@@ -3,11 +3,8 @@ nombre: Google LLC / Google Cloud Platform
 organizacion: Google LLC
 tipo_organizacion: empresa
 descripcion: >-
-  Origen del registro: hoja Empresas (Uso dashboard). Reutilización confirmada. La documentación y las
-  configuraciones de procesamiento identifican a Datos Argentina como fuente para los datos argentinos.
-  Se emplearon los datasets de casos registrados y vacunación publicados en datos.gob.ar. Los datos argentinos
-  fueron integrados y normalizados junto con fuentes de otros países. Es un proyecto histórico vinculado
-  con la pandemia, no un servicio actualmente orientado a información en tiempo real.
+  Repositorio que integra datos de COVID-19 de distintos países. Para la Argentina usa los datasets
+  de casos registrados y vacunación publicados en datos.gob.ar.
 tipo_desarrollo:
 - tablero
 - etl
@@ -29,8 +26,8 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Empresas (Uso dashboard). Reutilización confirmada. La documentación y las
-    configuraciones de procesamiento identifican a Datos Argentina como fuente para los datos argentinos.
-    Se emplearon los datasets de casos registrados y vacunación publicados en datos.gob.ar. Los datos
-    argentinos fueron integrados y normalizados junto con fuentes de otros países. Es un proyecto histórico
-    vinculado con la pandemia, no un servicio actualmente orientado a información en tiempo real.
+    Reutilización confirmada. La documentación y las configuraciones de procesamiento identifican a
+    Datos Argentina como fuente para los datos argentinos. Se emplearon los datasets de casos
+    registrados y vacunación publicados en datos.gob.ar. Los datos argentinos fueron integrados y
+    normalizados junto con fuentes de otros países. Es un proyecto histórico vinculado con la
+    pandemia, no un servicio actualmente orientado a información en tiempo real.

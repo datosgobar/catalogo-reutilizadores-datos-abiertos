@@ -3,9 +3,8 @@ nombre: GINA — Galaxia Interactiva de Normativas Argentinas
 organizacion: BOA
 tipo_organizacion: independiente
 descripcion: >-
-  Aplicación web que reutiliza la Base Infoleg de Normativa Nacional publicada en datos.gob.ar. Representa
-  más de 400.000 normas mediante embeddings y reducción dimensional UMAP, y permite explorar similitudes,
-  realizar búsquedas semánticas y filtrar por fecha y tipo de norma.
+  Aplicación web que representa más de 400.000 normas de la Base Infoleg publicada en datos.gob.ar.
+  Permite explorar similitudes, hacer búsquedas semánticas y filtrar por fecha y tipo de norma.
 tipo_desarrollo:
 - web
 - visualizacion_datos
@@ -31,5 +30,6 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    El sitio de GINA identifica y reutiliza la Base Infoleg de Normativa Nacional de datos.gob.ar. Evidencia:
-    https://gina.boa.com.ar/ y https://www.datos.gob.ar/dataset/justicia-base-infoleg-normativa-nacional
+    El sitio de GINA identifica y reutiliza la Base Infoleg de Normativa Nacional de datos.gob.ar.
+    Evidencia: https://gina.boa.com.ar/ y
+    https://www.datos.gob.ar/dataset/justicia-base-infoleg-normativa-nacional

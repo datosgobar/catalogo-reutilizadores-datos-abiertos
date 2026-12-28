@@ -3,14 +3,14 @@ nombre: Sistema Estadístico de Población del RENAPER
 organizacion: renaper
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: renaper. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Información sociodemográfica de la Argentina elaborada a partir de los registros administrativos
+  del RENAPER.
 tipo_desarrollo:
 - tablero
 - visualizacion_datos
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/interior/renaper/observatorio-poblacion/mapas-interactivos
@@ -24,3 +24,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

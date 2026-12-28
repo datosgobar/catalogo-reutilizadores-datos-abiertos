@@ -3,9 +3,9 @@ nombre: Barrios Visibles
 organizacion: Barrios Visibles
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de productos de datos.gob.ar. Reutiliza
-  datos públicos argentinos y fuentes geoespaciales abiertas. La documentación declara que RENABAP fue
-  obtenido mediante el Mapa de Barrios Populares. El dataset RENABAP está catalogado en datos.gob.ar
+  Mapa que reúne datos públicos y fuentes geoespaciales abiertas sobre los barrios populares
+  registrados en el RENABAP. Combina los polígonos de cada barrio con huellas de edificios y datos
+  del Censo 2022.
 tipo_desarrollo:
 - visualizacion_datos
 - web
@@ -35,6 +35,6 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de productos de datos.gob.ar. Reutiliza
-    datos públicos argentinos y fuentes geoespaciales abiertas. La documentación declara que RENABAP fue
-    obtenido mediante el Mapa de Barrios Populares. El dataset RENABAP está catalogado en datos.gob.ar
+    Uso confirmado de productos de datos.gob.ar. Reutiliza datos públicos argentinos y fuentes
+    geoespaciales abiertas. La documentación declara que RENABAP fue obtenido mediante el Mapa de
+    Barrios Populares. El dataset RENABAP está catalogado en datos.gob.ar

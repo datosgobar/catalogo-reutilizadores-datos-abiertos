@@ -3,12 +3,12 @@ nombre: Sistema Integral para la Gestión de Riesgo
 organizacion: Interior - Ambiente
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Interior - Ambiente. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Información sobre el sistema que articula a los organismos del Estado y la sociedad civil para
+  reducir riesgos y responder ante emergencias y desastres.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/sinagir
@@ -20,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -4,12 +4,12 @@ nombre: >-
 organizacion: Seguridad
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Seguridad. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Estadísticas de hechos presuntamente delictuosos registrados por las fuerzas policiales y de
+  seguridad de todo el país. Permite descargar informes y bases de datos.
 tipo_desarrollo:
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/seguridad/estadisticascriminales
@@ -21,3 +21,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

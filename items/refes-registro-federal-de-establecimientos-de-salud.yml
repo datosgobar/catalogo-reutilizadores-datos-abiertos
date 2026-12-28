@@ -3,12 +3,11 @@ nombre: 'REFES: Registro Federal de Establecimientos de Salud'
 organizacion: Salud
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Salud. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Registro federal de los establecimientos de salud del país, dentro del SISA.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://sisa.msal.gov.ar/sisa/
@@ -21,3 +20,5 @@ etiquetas:
 - salud
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

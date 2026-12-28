@@ -3,12 +3,12 @@ nombre: Sistema de Información de Salvaguardas
 organizacion: Interior - Ambiente
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Interior - Ambiente. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Información sobre cómo se abordan y respetan en la Argentina las salvaguardas de REDD+, el
+  mecanismo de Naciones Unidas para reducir emisiones por deforestación.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/ambiente/cambio-climatico/sistema-informacion-salvaguardas
@@ -20,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

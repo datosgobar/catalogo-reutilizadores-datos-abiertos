@@ -3,8 +3,8 @@ nombre: Juanpy (Gauss314)
 organizacion: Juanpy (Gauss314)
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. No se confirmó, con la información disponible en el relevamiento,
-  que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Herramienta para agentes de inteligencia artificial que consulta datos económicos y sociales del
+  INDEC, el BCRA y otros organismos a través de la API Series de Tiempo de datos.gob.ar.
 tipo_desarrollo:
 - otro
 datos_utilizados:
@@ -21,3 +21,6 @@ etiquetas:
 - economia
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. El sitio
+    declara que usa apis.datos.gob.ar/series (consultado el 28/12/2026).

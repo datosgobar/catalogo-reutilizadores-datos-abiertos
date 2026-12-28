@@ -3,9 +3,9 @@ nombre: Pablo Cerchia
 organizacion: Pablo Cerchia
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Data CP. Repositorio de datos electorales. Herramientas
-  de analisis y visualización. No se confirmó, con la información disponible en el relevamiento, que esta
-  plataforma reutilice datos o APIs de datos.gob.ar.
+  Plataforma abierta para analizar y visualizar datos electorales de la Argentina. Muestra
+  resultados presidenciales y legislativos y la composición del Congreso, y permite descargar los
+  datos.
 tipo_desarrollo:
 - visualizacion_datos
 - web
@@ -22,3 +22,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

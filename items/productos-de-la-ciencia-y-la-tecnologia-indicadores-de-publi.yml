@@ -3,15 +3,12 @@ nombre: Productos de la ciencia y la tecnología
 organizacion: JGM - Innovación, Ciencia y Tecnología
 tipo_organizacion: gobierno
 descripcion: >-
-  Indicadores de publicaciones científicas indexadas en bases de datos internacionales y los indicadores
-  de patentes de invención registradas en el Instituto de Propiedad Industrial y las realizadas mediante
-  el Tratado de Cooperación en materia de Patentes (PCT). Origen del registro: hoja APN. Organismo/área:
-  JGM - Innovación, Ciencia y Tecnología. No se confirmó, con la información disponible en el relevamiento,
-  que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Indicadores de publicaciones científicas indexadas en bases internacionales y de patentes de
+  invención solicitadas y concedidas en la Argentina.
 tipo_desarrollo:
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/ciencia/indicadorescti/productos-de-la-cyt
@@ -23,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -3,12 +3,12 @@ nombre: Estimaciones Agrícolas
 organizacion: Economía - Agricultura, Ganadería y Pesca
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Agricultura, Ganadería y Pesca. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Consulta y descarga de estimaciones de superficie sembrada y cosechada, producción y rendimiento
+  por cultivo y campaña.
 tipo_desarrollo:
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://datosestimaciones.magyp.gob.ar/reportes.php?reporte=Estimaciones
@@ -22,3 +22,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

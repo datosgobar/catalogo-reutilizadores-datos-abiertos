@@ -3,12 +3,11 @@ nombre: Sitio principal Servicios Web de Mapas
 organizacion: Defensa - IGN
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Defensa - IGN. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Presentación de los servicios web de mapas del IGN.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.ign.gob.ar/AreaServicios/Introduccion
@@ -21,3 +20,5 @@ etiquetas:
 - geoespacial
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -3,13 +3,12 @@ nombre: Presupuesto destinado a la ciencia y la tecnología
 organizacion: JGM - Innovación, Ciencia y Tecnología
 tipo_organizacion: gobierno
 descripcion: >-
-  Indicadores del Presupuesto de la Administración Pública Nacional según la Función Ciencia y Técnica.
-  Origen del registro: hoja APN. Organismo/área: JGM - Innovación, Ciencia y Tecnología. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Tablero con indicadores del presupuesto de la Administración Pública Nacional para la Función
+  Ciencia y Técnica.
 tipo_desarrollo:
 - tablero
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://app.powerbi.com/view?r=eyJrIjoiMTc3MTg5ZWYtN2NjMy00OTVhLWJjMmItNDU4YjFiOWUwYTU3IiwidCI6IjcwYTk1NzNhLWI3YTUtNDQxOC1iZGM0LWQ5MGY2ZjM4OTZmZSIsImMiOjR9
@@ -24,3 +23,5 @@ etiquetas:
 - economia
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

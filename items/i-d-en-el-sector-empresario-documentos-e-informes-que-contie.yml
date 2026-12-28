@@ -3,14 +3,12 @@ nombre: I+D en el sector empresario
 organizacion: JGM - Innovación, Ciencia y Tecnología
 tipo_organizacion: gobierno
 descripcion: >-
-  Documentos e informes que contienen estadísticas de ciencia y tecnología del sector empresario producida
-  por la Dirección Nacional de Información Científica. Origen del registro: hoja APN. Organismo/área:
-  JGM - Innovación, Ciencia y Tecnología. No se confirmó, con la información disponible en el relevamiento,
-  que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Documentos e informes con estadísticas de ciencia y tecnología del sector empresario, elaborados
+  por la Dirección Nacional de Información Científica.
 tipo_desarrollo:
 - informe
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/ciencia/indicadorescti/documentos-de-trabajo/empresario
@@ -22,3 +20,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. La página
+    ya no está disponible (28/12/2026).

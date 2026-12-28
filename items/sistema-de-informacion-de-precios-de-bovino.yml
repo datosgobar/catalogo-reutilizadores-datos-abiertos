@@ -3,12 +3,11 @@ nombre: Sistema de Información de Precios de Bovino
 organizacion: Economía - Agricultura, Ganadería y Pesca
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Agricultura, Ganadería y Pesca. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Sistema para que los operadores del sector informen los precios de la carne.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.magyp.gob.ar/sitio/areas/gestion/precios/
@@ -22,3 +21,6 @@ etiquetas:
 - agro
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. El enlace
+    lleva a la página de precios porcinos, no bovinos (28/12/2026).

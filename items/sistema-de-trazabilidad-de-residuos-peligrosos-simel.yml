@@ -3,13 +3,12 @@ nombre: Sistema de Trazabilidad de Residuos Peligrosos (SIMEL)
 organizacion: Interior - Ambiente
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Interior - Ambiente. Se accede solo con usuario y contraseña
-  No se confirmó, con la información disponible en el relevamiento, que esta plataforma reutilice datos
-  o APIs de datos.gob.ar.
+  Sistema para gestionar y fiscalizar la generación, el transporte, el tratamiento y la disposición
+  final de residuos peligrosos. Requiere usuario y contraseña.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://simel.ambiente.gob.ar/
@@ -21,3 +20,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. Se accede
+    solo con usuario y contraseña.

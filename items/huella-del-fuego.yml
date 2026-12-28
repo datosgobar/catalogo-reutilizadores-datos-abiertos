@@ -3,10 +3,9 @@ nombre: Huella del Fuego
 organizacion: Huella del Fuego
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. La sección Acerca de enlaza
-  expresamente a datos.gob.ar como fuente de las estadísticas del SNMF y de los datos SInIA. Combina esos
-  registros con VIIRS/MODIS de NASA FIRMS; ofrece mapa histórico, análisis de impacto y causas, estimaciones
-  de riesgo y monitoreo en tiempo real.
+  Mapa histórico y monitoreo de incendios forestales. Combina las estadísticas del Servicio Nacional
+  de Manejo del Fuego y del SInIA con datos satelitales de la NASA, y analiza impacto, causas y
+  riesgo.
 tipo_desarrollo:
 - tablero
 - visualizacion_datos
@@ -33,7 +32,7 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. La sección Acerca de
-    enlaza expresamente a datos.gob.ar como fuente de las estadísticas del SNMF y de los datos SInIA.
-    Combina esos registros con VIIRS/MODIS de NASA FIRMS; ofrece mapa histórico, análisis de impacto y
-    causas, estimaciones de riesgo y monitoreo en tiempo real.
+    Uso confirmado de datos.gob.ar. La sección Acerca de enlaza expresamente a datos.gob.ar como
+    fuente de las estadísticas del SNMF y de los datos SInIA. Combina esos registros con VIIRS/MODIS
+    de NASA FIRMS; ofrece mapa histórico, análisis de impacto y causas, estimaciones de riesgo y
+    monitoreo en tiempo real.

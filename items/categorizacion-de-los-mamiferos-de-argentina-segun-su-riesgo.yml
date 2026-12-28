@@ -3,13 +3,13 @@ nombre: Categorización de los Mamíferos de Argentina según su Riesgo de Extin
 organizacion: Interior - Ambiente
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Interior - Ambiente. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Evaluación del estado de conservación de los mamíferos de la Argentina, con información científica
+  sobre 417 especies nativas, sus amenazas y su distribución.
 tipo_desarrollo:
 - visualizacion_datos
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://cma.sarem.org.ar/
@@ -21,3 +21,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -3,13 +3,11 @@ nombre: GEOPortal del CONAE
 organizacion: JGM - Innovación, Ciencia y Tecnología - CONAE
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: JGM - Innovación, Ciencia y Tecnología - CONAE. No se
-  confirmó, con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs
-  de datos.gob.ar.
+  Visor web de mapas e información geoespacial de la CONAE.
 tipo_desarrollo:
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://geoportal.conae.gov.ar/mapstore/#/viewer/openlayers/geoportal
@@ -21,3 +19,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -3,10 +3,8 @@ nombre: API Evangelist
 organizacion: API Evangelist
 tipo_organizacion: empresa
 descripcion: >-
-  Uso confirmado como documentación e integración de infraestructura. El repositorio identifica, prueba
-  y documenta el endpoint https://datos.gob.ar/api/3/action, incluyendo búsqueda de datasets y recuperación
-  de metadatos. No es una aplicación analítica ni descarga datasets para producir indicadores: es un perfil
-  técnico independiente de la API pública. Creado el 4 de junio de 2026.
+  Perfil técnico de la API CKAN de datos.gob.ar. Identifica, prueba y documenta sus operaciones de
+  búsqueda de datasets y consulta de metadatos.
 tipo_desarrollo:
 - aplicacion
 - api
@@ -28,7 +26,8 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Uso confirmado como documentación e integración de infraestructura. El repositorio identifica, prueba
-    y documenta el endpoint https://datos.gob.ar/api/3/action, incluyendo búsqueda de datasets y recuperación
-    de metadatos. No es una aplicación analítica ni descarga datasets para producir indicadores: es un
-    perfil técnico independiente de la API pública. Creado el 4 de junio de 2026.
+    Uso confirmado como documentación e integración de infraestructura. El repositorio identifica,
+    prueba y documenta el endpoint https://datos.gob.ar/api/3/action, incluyendo búsqueda de
+    datasets y recuperación de metadatos. No es una aplicación analítica ni descarga datasets para
+    producir indicadores: es un perfil técnico independiente de la API pública. Creado el 4 de junio
+    de 2026.

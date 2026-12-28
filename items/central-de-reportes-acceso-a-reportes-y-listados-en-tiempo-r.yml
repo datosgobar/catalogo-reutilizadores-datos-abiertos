@@ -3,12 +3,12 @@ nombre: 'Central de Reportes: Acceso a reportes y listados en tiempo real'
 organizacion: Salud
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Salud. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Módulo del SISA para consultar reportes y listados en tiempo real del sistema de información
+  sanitaria.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://sisa.msal.gov.ar/sisa/
@@ -20,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

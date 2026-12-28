@@ -3,12 +3,11 @@ nombre: Sistema de Información Geográfico
 organizacion: Economía - Minería
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Minería. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Visor de mapas con información geográfica sobre la minería en la Argentina.
 tipo_desarrollo:
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://mapas.produccion.gob.ar/sig/visor/mineria/
@@ -21,3 +20,6 @@ etiquetas:
 - geoespacial
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. El dominio
+    no responde (28/12/2026).

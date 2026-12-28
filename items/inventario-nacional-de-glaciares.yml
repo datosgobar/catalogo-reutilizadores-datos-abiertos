@@ -3,12 +3,12 @@ nombre: Inventario Nacional de Glaciares
 organizacion: Interior - Ambiente
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Interior - Ambiente. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Inventario de los glaciares relevados en la cordillera de los Andes argentinos. Se consulta por
+  cuenca, con un visualizador interactivo, mapas e informes.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.glaciaresargentinos.gob.ar/
@@ -21,3 +21,5 @@ etiquetas:
 - ambiente
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -3,13 +3,12 @@ nombre: SIGLeA - Sistema Integrado de Gestión de la Lechería Argentina
 organizacion: Economía - Agricultura, Ganadería y Pesca
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Agricultura, Ganadería y Pesca. Se accede
-  solo con usuario y contraseña No se confirmó, con la información disponible en el relevamiento, que
-  esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Sistema de gestión de la lechería para productores, laboratorios e industrias. Requiere usuario y
+  contraseña.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://siglea.magyp.gob.ar/
@@ -22,3 +21,6 @@ etiquetas:
 - agro
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. Se accede
+    solo con usuario y contraseña.

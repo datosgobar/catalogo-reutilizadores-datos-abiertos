@@ -3,13 +3,13 @@ nombre: Exportaciones
 organizacion: Economía - Agricultura, Ganadería y Pesca
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Agricultura, Ganadería y Pesca. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Evolución anual de las exportaciones argentinas de los principales complejos agroindustriales,
+  como soja y trigo, con datos del INDEC.
 tipo_desarrollo:
 - tablero
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.magyp.gob.ar/sitio/areas/ss_mercados_agropecuarios/exportaciones/
@@ -21,3 +21,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

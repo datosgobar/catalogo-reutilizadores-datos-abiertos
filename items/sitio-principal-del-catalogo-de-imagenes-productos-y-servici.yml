@@ -3,13 +3,12 @@ nombre: Sitio principal del catálogo de imágenes, productos y servicios del CO
 organizacion: JGM - Innovación, Ciencia y Tecnología - CONAE
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: JGM - Innovación, Ciencia y Tecnología - CONAE. No se
-  confirmó, con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs
-  de datos.gob.ar.
+  Catálogo de imágenes satelitales, productos y geoservicios de la CONAE. Para descargar productos
+  hay que registrarse.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://catalogos.conae.gov.ar/catalogo/catalogoGeo.html
@@ -21,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

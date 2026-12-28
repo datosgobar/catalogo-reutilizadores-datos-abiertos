@@ -3,13 +3,12 @@ nombre: Monitor semanal de Estimaciones Agrícolas
 organizacion: Economía - Agricultura, Ganadería y Pesca
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Agricultura, Ganadería y Pesca. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Monitor semanal del avance y el estado de los cultivos, con mapas y visualizaciones.
 tipo_desarrollo:
 - visualizacion_datos
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.magyp.gob.ar/sitio/areas/estimaciones/monitor_semanal/
@@ -21,3 +20,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. La página
+    da 404 (28/12/2026).

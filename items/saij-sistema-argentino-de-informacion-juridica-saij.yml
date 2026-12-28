@@ -3,12 +3,12 @@ nombre: SAIJ - Sistema Argentino de Información Jurídica (SAIJ)
 organizacion: Justicia
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Justicia. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Buscador de información jurídica: legislación nacional y provincial, jurisprudencia, doctrina y
+  dictámenes.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: http://www.saij.gob.ar/
@@ -21,3 +21,5 @@ etiquetas:
 - normativa
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

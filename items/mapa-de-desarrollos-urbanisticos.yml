@@ -3,12 +3,11 @@ nombre: Mapa de Desarrollos Urbanísticos
 organizacion: ex Hábitat
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: ex Hábitat. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Mapa con la ubicación de los desarrollos urbanísticos de Procrear.
 tipo_desarrollo:
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.argentina.gob.ar/habitat/procrear/mapa-de-desarrollos-urbanisticos
@@ -21,3 +20,6 @@ etiquetas:
 - geoespacial
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. La página
+    ya no está disponible (28/12/2026).
