@@ -4,13 +4,12 @@ nombre: >-
 organizacion: Salud
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Salud. Se accede solo con usuario y contraseña No se
-  confirmó, con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs
-  de datos.gob.ar.
+  Sistema del INCUCAI para gestionar, fiscalizar y consultar la actividad de procuración y
+  trasplante de órganos, tejidos y células en el país.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://sintra.incucai.gov.ar/
@@ -22,3 +21,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. Se accede
+    solo con usuario y contraseña.

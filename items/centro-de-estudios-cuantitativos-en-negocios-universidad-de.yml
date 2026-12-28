@@ -1,13 +1,10 @@
 id: centro-de-estudios-cuantitativos-en-negocios-universidad-de
-nombre: >-
-  Centro de Estudios Cuantitativos en Negocios – Universidad de San Andrés / Radar de Precios
+nombre: Radar de Precios
 organizacion: Universidad de San Andrés
 tipo_organizacion: academia
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de infraestructura de Datos Argentina,
-  específicamente Georef. El proyecto utiliza el servicio de normalización geográfica alojado en datos.gob.ar
-  para obtener identificadores INDEC y nombres geográficos normalizados. No considero confirmado, en cambio,
-  que los datos SEPA utilizados por el proyecto hayan sido obtenidos a través de datos.gob.ar.
+  Seguimiento de precios de supermercados desarrollado en la Universidad de San Andrés. Usa la API
+  Georef para normalizar la ubicación de los comercios.
 tipo_desarrollo:
 - visualizacion_datos
 - web
@@ -29,7 +26,7 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de infraestructura de Datos Argentina,
-    específicamente Georef. El proyecto utiliza el servicio de normalización geográfica alojado en datos.gob.ar
-    para obtener identificadores INDEC y nombres geográficos normalizados. No considero confirmado, en
-    cambio, que los datos SEPA utilizados por el proyecto hayan sido obtenidos a través de datos.gob.ar.
+    Uso confirmado de infraestructura de Datos Argentina, específicamente Georef. El proyecto
+    utiliza el servicio de normalización geográfica alojado en datos.gob.ar para obtener
+    identificadores INDEC y nombres geográficos normalizados. No está confirmado, en cambio,
+    que los datos SEPA utilizados por el proyecto hayan sido obtenidos a través de datos.gob.ar.

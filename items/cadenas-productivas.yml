@@ -3,15 +3,13 @@ nombre: Cadenas Productivas
 organizacion: Economía - Producción
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Producción. Se accede con usuario y contraseña
-  "consulta" No se confirmó, con la información disponible en el relevamiento, que esta plataforma reutilice
-  datos o APIs de datos.gob.ar.
+  Tablero con información y mapas sobre las cadenas productivas de la Argentina.
 tipo_desarrollo:
 - tablero
 - visualizacion_datos
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.economia.gob.ar/datos/cadenas-productivas
@@ -25,3 +23,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. Se accede
+    con usuario y contraseña "consulta".

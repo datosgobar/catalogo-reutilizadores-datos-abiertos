@@ -3,14 +3,12 @@ nombre: Comercio exterior con enfoque en sectores
 organizacion: JGM - Innovación, Ciencia y Tecnología
 tipo_organizacion: gobierno
 descripcion: >-
-  Indicadores de comercio exterior de los sectores manufactureros clasificados por nivel de intensidad
-  tecnológica. Origen del registro: hoja APN. Organismo/área: JGM - Innovación, Ciencia y Tecnología.
-  No se confirmó, con la información disponible en el relevamiento, que esta plataforma reutilice datos
-  o APIs de datos.gob.ar.
+  Tablero con indicadores de comercio exterior de los sectores manufactureros, clasificados por
+  nivel de intensidad tecnológica.
 tipo_desarrollo:
 - tablero
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://app.powerbi.com/view?r=eyJrIjoiMjUzNDUwMjktNWVhNC00Y2NkLWIwMjUtNjBlOTYxYTA5NWI3IiwidCI6IjcwYTk1NzNhLWI3YTUtNDQxOC1iZGM0LWQ5MGY2ZjM4OTZmZSIsImMiOjR9
@@ -25,3 +23,5 @@ etiquetas:
 - economia
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

@@ -1,11 +1,10 @@
 id: serengon-ar-acc
-nombre: serengon / ar-acc
-organizacion: serengon / ar-acc
+nombre: ar-acc
+organizacion: serengon
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. El proyecto define explícitamente
-  un pipeline “datos.gob.ar — Gateway CKAN” utilizando datos.gob.ar/api/3/action/. Prevé consumir recursos
-  CSV/JSON/XLSX, además de Series de Tiempo y Georef.
+  Proyecto de código abierto que define un proceso para consumir recursos de datos.gob.ar mediante
+  su API CKAN. Prevé sumar Series de Tiempo y Georef.
 tipo_desarrollo:
 - api
 - pipeline_datos
@@ -26,6 +25,6 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. El proyecto define explícitamente
-    un pipeline “datos.gob.ar — Gateway CKAN” utilizando datos.gob.ar/api/3/action/. Prevé consumir recursos
-    CSV/JSON/XLSX, además de Series de Tiempo y Georef.
+    Uso confirmado de datos.gob.ar. El proyecto define explícitamente un pipeline “datos.gob.ar —
+    Gateway CKAN” utilizando datos.gob.ar/api/3/action/. Prevé consumir recursos CSV/JSON/XLSX,
+    además de Series de Tiempo y Georef.

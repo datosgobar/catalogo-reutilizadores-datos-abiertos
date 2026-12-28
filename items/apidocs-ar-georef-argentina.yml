@@ -3,9 +3,8 @@ nombre: apidocs.ar – Georef Argentina
 organizacion: apidocs.ar – Georef Argentina
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. Documenta y reutiliza
-  el endpoint oficial apis.datos.gob.ar/georef/api. Es un caso de reutilización de infraestructura/API,
-  no propiamente de análisis de microdatos.
+  Documentación de la API Georef de datos.gob.ar, el servicio de normalización de datos geográficos
+  de Argentina.
 tipo_desarrollo:
 - api
 - documentacion
@@ -25,6 +24,6 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. Documenta y reutiliza
-    el endpoint oficial apis.datos.gob.ar/georef/api. Es un caso de reutilización de infraestructura/API,
-    no propiamente de análisis de microdatos.
+    Uso confirmado de datos.gob.ar. Documenta y reutiliza el endpoint oficial
+    apis.datos.gob.ar/georef/api. Es un caso de reutilización de infraestructura/API, no propiamente
+    de análisis de microdatos.

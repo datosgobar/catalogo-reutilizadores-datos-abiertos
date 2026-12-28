@@ -3,10 +3,8 @@ nombre: Qué ves cuando me ves
 organizacion: Qué ves cuando me ves
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. La ficha oficial de UdeSA
-  declara que combina datos del Portal de Datos Abiertos de Argentina, del INCAA y consultas web. El conjunto
-  pertinente del portal es Sector audiovisual. Analiza la evolución de la industria audiovisual argentina
-  durante la última década.
+  Análisis de la evolución de la industria audiovisual argentina en la última década. Combina datos
+  del dataset Sector audiovisual de datos.gob.ar, del INCAA y de consultas web.
 tipo_desarrollo:
 - tablero
 - visualizacion_datos
@@ -28,7 +26,7 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de datos.gob.ar. La ficha oficial de
-    UdeSA declara que combina datos del Portal de Datos Abiertos de Argentina, del INCAA y consultas web.
-    El conjunto pertinente del portal es Sector audiovisual. Analiza la evolución de la industria audiovisual
-    argentina durante la última década.
+    Uso confirmado de datos.gob.ar. La ficha oficial de UdeSA declara que combina datos del Portal
+    de Datos Abiertos de Argentina, del INCAA y consultas web. El conjunto pertinente del portal es
+    Sector audiovisual. Analiza la evolución de la industria audiovisual argentina durante la última
+    década.

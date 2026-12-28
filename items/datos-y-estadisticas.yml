@@ -3,12 +3,12 @@ nombre: Datos y estadísticas
 organizacion: INCAA
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: INCAA. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Datos sobre la industria audiovisual argentina: espectadores por película, valor promedio de la
+  entrada, series históricas y proyectos activos.
 tipo_desarrollo:
 - tablero
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.incaa.gob.ar/datos-y-estadisticas/
@@ -20,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

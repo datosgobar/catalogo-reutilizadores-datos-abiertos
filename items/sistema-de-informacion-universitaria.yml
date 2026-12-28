@@ -1,14 +1,14 @@
 id: sistema-de-informacion-universitaria
-nombre: Sistema de Información Universitaria
-organizacion: Interior - Ambiente
+nombre: SIU - En números
+organizacion: Consejo Interuniversitario Nacional
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Interior - Ambiente. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Cifras sobre las instituciones que usan los sistemas del SIU en su gestión administrativa y
+  académica.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.siu.edu.ar/en-numeros
@@ -21,3 +21,5 @@ etiquetas:
 - educacion
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

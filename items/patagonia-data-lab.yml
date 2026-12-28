@@ -3,9 +3,8 @@ nombre: PatagonIA Data Lab
 organizacion: PatagonIA Data Lab
 tipo_organizacion: independiente
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Usan datos de Cammesa más actualizados que los que están
-  en datos.gob.ar No se confirmó, con la información disponible en el relevamiento, que esta plataforma
-  reutilice datos o APIs de datos.gob.ar.
+  Visualizaciones sobre economía, energía, ambiente y sociedad de la Patagonia, como desembarques
+  pesqueros, clima, energía eléctrica e hidrocarburos.
 tipo_desarrollo:
 - tablero
 datos_utilizados:
@@ -21,3 +20,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. Usan datos
+    de Cammesa más actualizados que los que están en datos.gob.ar.

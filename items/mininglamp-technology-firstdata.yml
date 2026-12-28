@@ -1,14 +1,10 @@
 id: mininglamp-technology-firstdata
-nombre: MININGLAMP Technology / FirstData
+nombre: FirstData
 organizacion: MININGLAMP Technology
 tipo_organizacion: empresa
 descripcion: >-
-  Origen del registro: hoja Empresas (Uso dashboard). Uso confirmado como integración y catalogación de
-  la API. FirstData incorpora una ficha específica de Argentina/INDEC cuyo campo api_url apunta expresamente
-  a la API Series de Tiempo de datos.gob.ar. Registra como contenidos disponibles censos, IPC, comercio
-  exterior, mercado laboral, cuentas nacionales, pobreza e ingresos. No se verificó todavía una aplicación
-  pública que consulte y visualice los valores: la evidencia corresponde a su incorporación como fuente
-  autorizada para agentes de IA.
+  Catálogo de fuentes de datos para agentes de inteligencia artificial. Incluye una ficha del INDEC
+  que apunta a la API Series de Tiempo de datos.gob.ar.
 tipo_desarrollo:
 - tablero
 - aplicacion
@@ -30,7 +26,9 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Empresas (Uso dashboard). Uso confirmado como integración y catalogación
-    de la API. FirstData incorpora una ficha específica de Argentina/INDEC cuyo campo api_url apunta expresamente
-    a la API Series de Tiempo de datos.gob.ar. Registra como contenidos disponibles censos, IPC, comercio
-    exterior, mercado laboral, cuentas nacionales, pobreza e ingresos.
+    Uso confirmado como integración y catalogación de la API. FirstData incorpora una ficha
+    específica de Argentina/INDEC cuyo campo api_url apunta expresamente a la API Series de Tiempo
+    de datos.gob.ar. Registra como contenidos disponibles censos, IPC, comercio exterior, mercado
+    laboral, cuentas nacionales, pobreza e ingresos. No se verificó todavía una aplicación pública
+    que consulte y visualice los valores: la evidencia corresponde a su incorporación como fuente
+    autorizada para agentes de IA.

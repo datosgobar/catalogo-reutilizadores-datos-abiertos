@@ -3,12 +3,12 @@ nombre: Servicios IDERA
 organizacion: IGN - IDERA
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: IGN - IDERA. No se confirmó, con la información disponible
-  en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Catálogo de metadatos para buscar la información geoespacial que publican los organismos que
+  integran IDERA.
 tipo_desarrollo:
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://servicios.idera.gob.ar/geonetwork/srv/spa/catalog.search#/home
@@ -20,3 +20,5 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

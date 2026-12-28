@@ -3,10 +3,9 @@ nombre: OpenArg — Inteligencia sobre Datos Abiertos de Argentina
 organizacion: Colossus Lab
 tipo_organizacion: independiente
 descripcion: >-
-  Plataforma web de análisis asistido por inteligencia artificial que responde preguntas sobre datos públicos
-  argentinos. Consulta portales mediante conectores CKAN y APIs oficiales, normaliza y cruza resultados,
-  y produce respuestas, gráficos y citas verificables. Entre sus fuentes se encuentran datos.gob.ar, la
-  API de Series de Tiempo y Georef.
+  Plataforma que responde preguntas sobre datos públicos argentinos con inteligencia artificial.
+  Consulta portales de datos y APIs oficiales, entre ellas datos.gob.ar, Series de Tiempo y Georef,
+  y entrega respuestas, gráficos y citas.
 tipo_desarrollo:
 - web
 - aplicacion
@@ -54,5 +53,6 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    La documentación pública enumera datos.gob.ar entre las fuentes y el repositorio identifica conectores
-    para Series de Tiempo, Georef y CKAN. Evidencia: https://openarg.org/como-funciona y https://github.com/colossus-lab/openarg_backend
+    La documentación pública enumera datos.gob.ar entre las fuentes y el repositorio identifica
+    conectores para Series de Tiempo, Georef y CKAN. Evidencia: https://openarg.org/como-funciona y
+    https://github.com/colossus-lab/openarg_backend

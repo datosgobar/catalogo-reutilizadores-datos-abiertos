@@ -3,12 +3,11 @@ nombre: Mapa del Estado
 organizacion: JGM
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: JGM. No se confirmó, con la información disponible en
-  el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Información sobre la estructura del Estado nacional y sus organismos.
 tipo_desarrollo:
 - otro
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://mapadelestado.jefatura.gob.ar/
@@ -21,3 +20,5 @@ etiquetas:
 - geoespacial
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

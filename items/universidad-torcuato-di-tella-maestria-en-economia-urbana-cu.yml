@@ -1,14 +1,10 @@
 id: universidad-torcuato-di-tella-maestria-en-economia-urbana-cu
-nombre: >-
-  Universidad Torcuato Di Tella – Maestría en Economía Urbana / curso Instrumentos de Análisis Urbanos
-  II
+nombre: Instrumentos de Análisis Urbanos II
 organizacion: Universidad Torcuato Di Tella
 tipo_organizacion: academia
 descripcion: >-
-  Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de productos de datos.gob.ar.. El código
-  importa directamente inmuebles-estado-nacional.csv desde infra.datos.gob.ar. El curso enseña descarga,
-  limpieza, transformación y análisis con R. Es una reutilización educativa y técnica, aunque no una aplicación
-  pública independiente.
+  Materiales de un curso de análisis urbano con R. Enseña a descargar, limpiar y analizar datos con
+  ejemplos que usan el dataset de inmuebles del Estado nacional de datos.gob.ar.
 tipo_desarrollo:
 - visualizacion_datos
 - web
@@ -33,7 +29,7 @@ verificacion:
   estado: verificado
   fecha: '2026-09-22'
   evidencia: >-
-    Origen del registro: hoja Sociedad Civil ONG. Uso confirmado de productos de datos.gob.ar.. El código
-    importa directamente inmuebles-estado-nacional.csv desde infra.datos.gob.ar. El curso enseña descarga,
-    limpieza, transformación y análisis con R. Es una reutilización educativa y técnica, aunque no una
+    Uso confirmado de productos de datos.gob.ar.. El código importa directamente
+    inmuebles-estado-nacional.csv desde infra.datos.gob.ar. El curso enseña descarga, limpieza,
+    transformación y análisis con R. Es una reutilización educativa y técnica, aunque no una
     aplicación pública independiente.

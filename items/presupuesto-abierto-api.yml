@@ -3,12 +3,12 @@ nombre: Presupuesto Abierto - API
 organizacion: Economía - Subsecretaría de Presupuesto
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Subsecretaría de Presupuesto. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  API para consultar los datos del presupuesto del Estado nacional publicados en Presupuesto
+  Abierto.
 tipo_desarrollo:
 - api
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.presupuestoabierto.gob.ar/api
@@ -21,3 +21,5 @@ etiquetas:
 - economia
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.

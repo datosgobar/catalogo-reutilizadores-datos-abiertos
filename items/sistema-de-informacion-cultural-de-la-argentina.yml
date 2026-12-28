@@ -3,12 +3,11 @@ nombre: Sistema de Información Cultural de la Argentina
 organizacion: Capital Humano - Cultura
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Capital Humano - Cultura. No se confirmó, con la información
-  disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Información y estadísticas sobre la cultura en la Argentina.
 tipo_desarrollo:
 - visualizacion_datos
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://www.sinca.gob.ar/
@@ -20,3 +19,6 @@ etiquetas:
 - datos-abiertos
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. El sitio
+    respondió con un error 503 (28/12/2026).

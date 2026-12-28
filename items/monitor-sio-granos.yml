@@ -3,13 +3,13 @@ nombre: Monitor SIO Granos
 organizacion: Economía - Agricultura, Ganadería y Pesca
 tipo_organizacion: gobierno
 descripcion: >-
-  Origen del registro: hoja APN. Organismo/área: Economía - Agricultura, Ganadería y Pesca. No se confirmó,
-  con la información disponible en el relevamiento, que esta plataforma reutilice datos o APIs de datos.gob.ar.
+  Precios y volúmenes de las operaciones de granos por día y por zona, con valores mínimos, máximos
+  y promedio.
 tipo_desarrollo:
 - visualizacion_datos
 - mapa
 datos_utilizados:
-- nombre: No especificado en el relevamiento original
+- nombre: No especificado
   tipo: dataset
 enlaces:
 - url: https://monitorsiogranos.magyp.gob.ar/monitorsiogranos.html
@@ -22,3 +22,5 @@ etiquetas:
 - agro
 verificacion:
   estado: no_verificado
+  evidencia: >-
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.
