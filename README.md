@@ -4,6 +4,8 @@ Catálogo abierto de herramientas que usan datos, APIs y catálogos públicos.
 Cada herramienta es un archivo YAML en `items/`. Un script lo valida y arma un
 JSON; un sitio estático lo muestra. No hay backend, base de datos ni build.
 
+Sitio: https://datosgobar.github.io/catalogo-reutilizadores-datos-abiertos/
+
 ## Por dónde empezar
 
 | Si querés… | Entrá a |
@@ -80,9 +82,10 @@ archivo en el Pull Request. En `main`, si todo pasa, publica el sitio.
 
 ## Puesta en marcha (una sola vez)
 
-1. Completar `correo` en `web/config.js` (sin correo, el formulario no muestra
-   el botón **Enviar por correo**).
-2. En GitHub: Settings → Pages → Source: **GitHub Actions**.
+1. Revisar `repo` y `correo` en `web/config.js` (sin correo, el formulario no
+   muestra el botón **Enviar por correo**).
+2. En GitHub: Settings → Pages → Source: **GitHub Actions**. Con «Deploy from a
+   branch» GitHub publica además la raíz del repo y puede pisar el sitio.
 3. Hacer push a `main`. El workflow publica el sitio.
 
 ## Mantenimiento

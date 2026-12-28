@@ -58,4 +58,4 @@ sobre la línea del archivo. Para reproducirlo en local, ver el README.
 
 ## Baja de una ficha
 
-Abrir un issue o escribir al correo institucional. Se resuelve sin justificación.
+Abrir un issue o escribir a datosargentina@sicyt.gob.ar. Se resuelve sin justificación.
