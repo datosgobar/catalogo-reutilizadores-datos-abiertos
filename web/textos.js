@@ -24,7 +24,7 @@ const TEXTOS = {
   "catalogo.error_carga_titulo": "No se pudo cargar el catálogo",
   "catalogo.error_carga_texto": "Falta data/items.json: generalo con python scripts/catalogo.py y serví la carpeta web/ por HTTP.",
   "catalogo.llamado_titulo": "¿Desarrollaste un proyecto con datos públicos?",
-  "catalogo.llamado_texto": "Sumalo al catálogo. Son cinco minutos de formulario y no hace falta saber YAML ni usar GitHub.",
+  "catalogo.llamado_texto": "¡Sumalo al catálogo! Completá el formulario y mandánoslo por GitHub o por correo para solicitar que lo incluyamos.",
   "catalogo.pie": "Cada ficha es un archivo YAML en el repositorio. Contenidos bajo CC BY 4.0.",
   "catalogo.acerca": "Acerca",
 
