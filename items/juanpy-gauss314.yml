@@ -10,6 +10,9 @@ tipo_desarrollo:
 datos_utilizados:
 - nombre: INDEC
   tipo: dataset
+- nombre: API Series de Tiempo
+  tipo: api
+  url: https://apis.datos.gob.ar/series
 enlaces:
 - url: https://www.skills.sh/gauss314/skills/indec
   tipo: proyecto
@@ -20,7 +23,8 @@ etiquetas:
 - datos-abiertos
 - economia
 verificacion:
-  estado: no_verificado
+  estado: verificado
+  fecha: '2026-12-28'
   evidencia: >-
-    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. El sitio
-    declara que usa apis.datos.gob.ar/series (consultado el 28/12/2026).
+    El sitio declara que obtiene los datos de la API oficial Series de Tiempo
+    (apis.datos.gob.ar/series). Evidencia: https://www.skills.sh/gauss314/skills/indec

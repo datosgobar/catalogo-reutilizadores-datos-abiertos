@@ -3,18 +3,19 @@ nombre: Sistema de Mapas de Riesgo del Cambio Climático
 organizacion: Interior - Ambiente
 tipo_organizacion: gobierno
 descripcion: >-
-  Mapas de riesgo frente al cambio climático en la Argentina.
+  Visor de mapas con variables y proyecciones climáticas para evaluar el riesgo frente al cambio
+  climático en la Argentina, por región, período y escenario de emisiones.
 tipo_desarrollo:
 - mapa
 datos_utilizados:
 - nombre: No especificado
   tipo: dataset
 enlaces:
-- url: https://simarcc.ambiente.gob.ar/mapa-riesgo
+- url: https://simarcc.ambiente.gob.ar/
   tipo: proyecto
 contactos:
 - tipo: sitio_web
-  valor: https://simarcc.ambiente.gob.ar/mapa-riesgo
+  valor: https://simarcc.ambiente.gob.ar/
 etiquetas:
 - datos-abiertos
 - geoespacial
@@ -22,5 +23,4 @@ etiquetas:
 verificacion:
   estado: no_verificado
   evidencia: >-
-    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar. La página
-    da 404 (28/12/2026).
+    En el relevamiento inicial no se confirmó que reutilice datos o APIs de datos.gob.ar.
