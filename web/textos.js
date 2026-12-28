@@ -161,6 +161,7 @@ const TEXTOS = {
   "error.titulo_uno": "Falta un dato para generar la ficha",
   "error.titulo_varios": "Faltan {n} datos para generar la ficha",
   "error.campos": "Hay campos obligatorios sin completar o con formato inválido (marcados en rojo).",
+  "error.largo": "{campo}: el texto es demasiado corto o demasiado largo.",
   "error.tipo_desarrollo": "Elegí al menos un tipo de desarrollo.",
   "error.fuente": "Agregá al menos una fuente de datos.",
   "error.enlace": "Agregá al menos un enlace.",

@@ -8,14 +8,16 @@ const campo = (n) => form.querySelector(`.campos [name="${n}"]`);
 
 // --- YAML ------------------------------------------------------------------
 // Serializador a mano para esta estructura fija, sin depender de una librería YAML.
-const simple = (s) => /^[a-z0-9]+([-._][a-z0-9]+)*$/.test(s); // ids, enums, tecnologías
+// Sin comillas solo lo que YAML lee como texto: "2024" sería un número y "no", un booleano.
+const simple = (s) => /^[a-z][a-z0-9]*([-._][a-z0-9]+)*$/.test(s) && !/^(y|n|yes|no|true|false|on|off|null)$/.test(s);
 const escalar = (s) => (simple(s) ? s : JSON.stringify(s)); // JSON string == YAML double-quoted
-const bloque = (s) => ">\n" + s.replace(/\s+/g, " ").trim().match(/.{1,78}(\s|$)/g).map((l) => "  " + l.trim()).join("\n");
+// Líneas de hasta 78 caracteres; una palabra más larga (una URL) va entera en su línea.
+const bloque = (s) => ">-\n" + s.replace(/\s+/g, " ").trim().match(/.{1,78}(\s|$)|\S+/g).map((l) => "  " + l.trim()).join("\n");
 
 function aYaml(f) {
   const obj = (o) => Object.entries(o).filter(([, v]) => v).map(([k, v], i) => `${i ? "    " : "  - "}${k}: ${escalar(v)}`).join("\n");
   const partes = [
-    `id: ${f.id}`,
+    `id: ${escalar(f.id)}`,
     `nombre: ${escalar(f.nombre)}`,
     `organizacion: ${escalar(f.organizacion)}`,
     `tipo_organizacion: ${f.tipo_organizacion}`,
@@ -36,8 +38,8 @@ function aYaml(f) {
 }
 
 // --- formulario ------------------------------------------------------------
-const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const separar = (s) => s.split(",").map((t) => t.trim()).filter(Boolean);
+const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-/, "").slice(0, 80).replace(/-$/, "");
+const separar = (s) => [...new Set(s.split(",").map((t) => t.trim()).filter(Boolean))];
 
 function llenarVocabularios(raiz, defs) {
   for (const el of raiz.querySelectorAll("[data-vocab]")) {
@@ -78,10 +80,18 @@ function leerFormulario() {
   };
 }
 
-// Validación propia de lo que HTML5 no cubre. La validación definitiva la hace el schema en CI.
+// Validación propia de lo que HTML5 no cubre, con los largos y formatos del schema.
+// La validación definitiva la hace el schema en CI.
+let schema;
+const cumple = (s, r) => s.length >= (r.minLength ?? 0) && s.length <= (r.maxLength ?? Infinity) && (!r.pattern || new RegExp(r.pattern).test(s));
+
 function validar(f) {
   const errores = [];
+  const reglas = schema.properties;
   if (!form.checkValidity()) errores.push(t("error.campos"));
+  // HTML5 da por buenos los espacios y no mide el largo del identificador generado.
+  else for (const c of ["nombre", "id", "organizacion", "descripcion"]) if (!cumple(f[c], reglas[c])) errores.push(t("error.largo", { campo: t("form." + c) }));
+  if (f.datos_utilizados.some((d) => !cumple(d.nombre, reglas.datos_utilizados.items.properties.nombre)) && form.checkValidity()) errores.push(t("error.largo", { campo: t("form.fuente_nombre") }));
   if (!f.tipo_desarrollo.length) errores.push(t("error.tipo_desarrollo"));
   if (!f.datos_utilizados.length) errores.push(t("error.fuente"));
   if (!f.enlaces.length) errores.push(t("error.enlace"));
@@ -90,13 +100,14 @@ function validar(f) {
     if (c.tipo === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.valor)) errores.push(t("error.correo", { valor: c.valor }));
     if (c.tipo && c.tipo !== "email" && !/^https?:\/\//.test(c.valor)) errores.push(t("error.url", { valor: c.valor }));
   }
-  for (const v of [...f.tecnologias, ...f.etiquetas]) if (!simple(v)) errores.push(t("error.formato", { valor: v }));
+  for (const c of ["tecnologias", "etiquetas"]) for (const v of f[c]) if (!cumple(v, reglas[c].items)) errores.push(t("error.formato", { valor: v }));
   return errores;
 }
 
 async function iniciar() {
   aplicarTextos();
-  const defs = (await (await fetch("data/schema.json")).json()).$defs;
+  schema = await (await fetch("data/schema.json")).json();
+  const defs = schema.$defs;
   llenarVocabularios(form, defs);
   for (const id of ["datos_utilizados", "enlaces", "contactos"]) {
     agregarFila($(id), defs);
